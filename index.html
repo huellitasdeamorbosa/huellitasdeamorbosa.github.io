@@ -399,7 +399,7 @@ footer a:hover{color:#fff}
         <div class="cuerpo">
           <h3>Grooming profesional</h3>
           <p>Baño, corte según la raza, cepillado, limpieza de oídos, corte de uñas y perfumado.</p>
-          <span class="desde">Desde $30.000</span>
+          <span class="desde">Precio según tu mascota</span>
           <a href="#grooming" class="btn btn-verde btn-chico"><svg class="ico"><use href="#i-tijera"/></svg>Reservar cita</a>
         </div>
       </article>
@@ -432,9 +432,10 @@ footer a:hover{color:#fff}
       <ul class="lista">
         <li><svg class="ico"><use href="#i-check"/></svg>Todos los días, citas cada 2 horas de 9 a.m. a 7 p.m.</li>
         <li><svg class="ico"><use href="#i-check"/></svg>Perros y gatos de todas las razas</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>El precio depende del tamaño y el pelo de tu mascota: te lo decimos por WhatsApp</li>
         <li><svg class="ico"><use href="#i-check"/></svg>Cuéntanos si tu mascota tiene alergias o es nerviosa</li>
       </ul>
-      <div class="precios-groom" id="preciosGroom"></div>
+      
     </div>
     <form id="formCita" novalidate>
       <h3>Datos de la cita</h3>
@@ -584,7 +585,7 @@ const WA = '573005723849';
 const P = window.PRODUCTOS || [];
 const CATS = {comida:'Comida', arena:'Arena', snacks:'Snacks', paseo:'Paseo', comer:'Comer y beber', areneras:'Areneras', transporte:'Transporte', juguetes:'Juguetes', higiene:'Higiene', otras:'Otras mascotas'};
 const PARA = {ambos:'Perro y gato', perro:'Perro', gato:'Gato', otros:'Otras mascotas'};
-const SERVICIOS = [['Baño',30000,'desde '],['Baño y corte']];
+const SERVICIOS = [['Baño'],['Baño y corte']];
 const HORAS = ['09:00','11:00','13:00','15:00','17:00','19:00'];
 const $ = id => document.getElementById(id);
 const foto = ruta => (window.IMGS && window.IMGS[ruta]) || ruta;  // en el archivo empaquetado las fotos vienen en IMGS
@@ -687,7 +688,6 @@ menuBtn.addEventListener('click', () => { const a = menu.classList.toggle('abier
 menu.addEventListener('click', e => { if (e.target.closest('a')) cerrarMenu(); });
 
 /* Reserva de grooming */
-$('preciosGroom').innerHTML = SERVICIOS.map(([n, v, d = '']) => `<div><span>${n}</span><span>${v ? d + cop(v) : 'Según tu mascota'}</span></div>`).join('');
 $('servicio').innerHTML = '<option value="">Elige el servicio…</option>' + SERVICIOS.map(([n, v, d = '']) => `<option value="${n}${v ? ` (${d}${cop(v)})` : ""}">${n}${v ? ` · ${d}${cop(v)}` : ""}</option>`).join('');
 const hoy = new Date(), iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 $('fecha').min = iso(hoy);
