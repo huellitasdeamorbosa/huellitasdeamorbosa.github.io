@@ -147,7 +147,7 @@ window.FOTO = p => { Object.assign(FOTOS, p); document.querySelectorAll('img[dat
 <script>
 {
 const WA = '573005723849', D = window.DATOS || {productos: [], imgs: {}, fotos: [], destacados: [], nuevos: []}, P = D.productos;
-const CATS = {comida:'Comida', arena:'Arena', snacks:'Snacks', higiene:'Higiene', paseo:'Paseo', otras:'Otras mascotas'};
+const CATS = {comida:'Comida', arena:'Arena', snacks:'Snacks', higiene:'Higiene', paseo:'Paseo y juguetes', otras:'Otras mascotas'};
 const HORAS = [9, 11, 13, 15, 17, 19], SERVICIOS = ['Baño', 'Baño y corte'];
 const INCLUYE = ['Retiro de pelo muerto', 'Corte de uñas', 'Limpieza de oídos y ojos', 'Shampoo antipulgas o medicado', 'Cepillado dental, si traes su cepillo', 'Pañuelo, moño o corbatín'];
 const RESENA = 'https://g.page/r/CZqEaM1uJKbCEBM/review', DIA = 864e5;
@@ -196,7 +196,7 @@ function ponerFoto(archivo) {
   i.src = u;
 }
 // Opciones de un producto: "Café · 4,5 kg" se parte en aroma y tamaño; se ve un solo precio, el de lo escogido
-const ROTULO = {'arena-calabaza': 'Aroma', 'arena-cat-space': 'Aroma', 'wow-can': 'Sabor', 'churu-gato': 'Marca', huesos: 'Tamaño', tapetes: 'Tamaño', bolsas: 'Cantidad', arnes: 'Talla', 'collar-campana': 'Modelo', canamor: 'Producto'};
+const ROTULO = {'arena-calabaza': 'Aroma', 'arena-cat-space': 'Aroma', 'wow-can': 'Sabor', 'churu-gato': 'Marca', huesos: 'Tamaño', tapetes: 'Tamaño', bolsas: 'Cantidad', arnes: 'Talla', 'collar-campana': 'Modelo', canamor: 'Producto', 'collar-isabelino': 'Talla', 'collar-dona': 'Talla', biberon: 'Tamaño', petys: 'Cantidad', barquillos: 'Tamaño', cortaunas: 'Color'};
 function opciones(p, i) {
   const l = p.opciones.map((o, n) => { const [a, b = ''] = o.label.split(' · '); return {a, b, n}; }), yo = l[i], unicos = k => [...new Set(l.map(x => x[k]))];
   const as = unicos('a'), bs = unicos('b'), dos = as.length > 1 && as.some(a => l.filter(x => x.a === a).length > 1);
