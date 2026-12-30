@@ -88,10 +88,11 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(-
 .error{color:#B3261E;font-weight:800;min-height:24px;margin:12px 0}
 .fijo{position:sticky;bottom:calc(82px + env(safe-area-inset-bottom,0px));margin-top:18px;box-shadow:0 0 0 8px #fff}
 .volver{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-weight:800;color:var(--osc)}
-.ficha img{width:100%;max-height:44vh;object-fit:contain;margin:0 auto}
-.op{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--linea);border-radius:14px;margin-top:8px;text-align:left}
-.op b{white-space:nowrap}
-.op[aria-pressed=true]{border-color:var(--verde);background:var(--menta)}
+.ficha img{width:100%;height:29vh;object-fit:contain;margin:0 auto}
+.grupo .chip:disabled{text-decoration:none}
+.precio{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.precio b{font:800 34px/1.1 var(--tit);color:var(--osc)}
+.precio span{color:var(--gris)}
 .linea{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
 .linea img{width:64px;height:64px;object-fit:contain}
 .linea small{display:block;color:var(--gris);font-size:14px}
@@ -192,6 +193,19 @@ function ponerFoto(archivo) {
   i.onerror = () => { URL.revokeObjectURL(u); avisar('No pudimos abrir esa foto. Prueba con otra.'); };
   i.src = u;
 }
+// Opciones de un producto: "Café · 4,5 kg" se parte en aroma y tamaño; se ve un solo precio, el de lo escogido
+const ROTULO = {'arena-calabaza': 'Aroma', 'arena-cat-space': 'Aroma', 'wow-can': 'Sabor', 'churu-gato': 'Marca', huesos: 'Tamaño', tapetes: 'Tamaño', bolsas: 'Cantidad', arnes: 'Talla', 'collar-campana': 'Modelo', canamor: 'Producto'};
+function opciones(p, i) {
+  const l = p.opciones.map((o, n) => { const [a, b = ''] = o.label.split(' · '); return {a, b, n}; }), yo = l[i], unicos = k => [...new Set(l.map(x => x[k]))];
+  const as = unicos('a'), bs = unicos('b'), dos = as.length > 1 && as.some(a => l.filter(x => x.a === a).length > 1);
+  const boton = (x, texto, si) => `<button type="button" class="chip" ${x ? `data-op="${x.n}"` : 'disabled'} aria-pressed="${si}">${esc(texto)}</button>`;
+  const grupo = (titulo, botones) => `<span class="rot">${titulo}</span><div class="grupo">${botones.join('')}</div>`;
+  const faltan = dos ? bs.filter(b => !l.some(x => x.a === yo.a && x.b === b)) : [];
+  return {medida: p.opciones.length < 2 ? p.opciones[0].label : dos ? '' : yo.b, html:
+    (as.length > 1 ? grupo(ROTULO[p.id] || 'Tipo', as.map(a => boton(l.find(x => x.a === a && x.b === yo.b) || l.find(x => x.a === a), a, a === yo.a))) : '') +
+    (dos ? grupo('Tamaño', bs.map(b => boton(l.find(x => x.a === yo.a && x.b === b), b, b === yo.b))) : '') +
+    (faltan.length ? `<p class="nota">${esc(faltan.join(' y '))}: solo en ${esc([...new Set(l.filter(x => faltan.includes(x.b)).map(x => x.a))].join(' y '))}.</p>` : '')};
+}
 const VISTAS = {
   inicio() {
     const de = ids => ids.map(i => P.find(p => p.id === i)).filter(Boolean), nuevos = P.filter(p => p.nuevo), tipo = {Perro: 'perro', Gato: 'gato'}[mascota.tipo];
@@ -257,11 +271,11 @@ const VISTAS = {
   },
   p(id) {
     const p = P.find(x => x.id === id); if (!p) return `<div class="vacio"><h2>Este producto ya no está</h2><p>Puede que se haya agotado.</p><a class="btn" href="#productos">Ver productos</a></div>`;
-    if (sel.id !== id) sel = {id, i: 0}; const o = p.opciones[sel.i];
+    if (sel.id !== id) sel = {id, i: 0}; const o = p.opciones[sel.i], ops = opciones(p, sel.i);
     return `<button class="volver" style="margin-top:env(safe-area-inset-top,0px)" data-volver><svg><use href="#atras"/></svg>Volver</button><div class="ficha">${foto(o.img, p.nombre + ' ' + o.label)}</div>
     <h1 style="margin-top:12px">${esc(p.nombre)}</h1><p>${esc(p.desc)}</p>${p.nuevo ? `<ul class="puntos">${p.nuevo.map(x => `<li><svg><use href="#listo"/></svg>${esc(x)}</li>`).join('')}</ul>` : ''}
-    ${p.opciones.map((x, i) => `<button class="op" data-op="${i}" aria-pressed="${i === sel.i}"><span>${esc(x.label)}</span><b>${cop(x.precio)}</b></button>`).join('')}
-    <button class="btn fijo" data-agregar="${esc(p.id + '|' + o.label)}">Agregar al pedido · ${cop(o.precio)}</button><p class="nota">La foto es de referencia: el empaque puede variar.</p>`;
+    <div class="precio"><b>${cop(o.precio)}</b><span>${esc(ops.medida)}</span></div>${ops.html}
+    <button class="btn fijo" data-agregar="${esc(p.id + '|' + o.label)}">Agregar al pedido</button><p class="nota">La foto es de referencia: el empaque puede variar.</p>`;
   }
 };
 let sel = {};
