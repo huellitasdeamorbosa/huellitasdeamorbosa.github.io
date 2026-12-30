@@ -131,7 +131,7 @@ const foto = (ruta, alt = '') => { const v = D.imgs[ruta] || '';
   if (v[0] !== '#') return `<img src="${esc(v)}" alt="${esc(alt)}">`;
   const k = v.slice(1); return FOTOS[k] ? `<img src="${FOTOS[k]}" alt="${esc(alt)}">` : `<img data-k="${esc(k)}" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="${esc(alt)}">`; };
 
-let pedido = leer('pedido', {}), mascota = leer('mascota', {}), filtro = {cat: '', para: '', q: ''}, cita = {}, instalar = null;
+let entrega = leer('entrega', {}), ultimo = leer('ultimo', null), pedido = leer('pedido', {}), mascota = leer('mascota', {}), filtro = {cat: '', para: '', q: ''}, cita = {}, instalar = null;
 const buscar = clave => { const [id, op] = clave.split('|'), p = P.find(x => x.id === id), o = p && p.opciones.find(x => x.label === op); return o && {p, o}; };
 // Lo que ya no esta en existencia sale solo del pedido
 if (P.length) for (const k in pedido) if (!buscar(k)) delete pedido[k];
@@ -141,6 +141,9 @@ let reloj; const avisar = h => { $('aviso').innerHTML = h; $('aviso').hidden = f
 const tarjeta = p => { const v = p.opciones.map(o => o.precio), m = Math.min(...v);
   return `<a class="prod" href="#p/${esc(p.id)}">${foto(p.img)}<div><b>${esc(p.nombre)}</b><small>${p.opciones.length > 1 ? p.opciones.length + ' presentaciones' : esc(p.opciones[0].label)}</small><span>${m < Math.max(...v) ? 'Desde ' : ''}${cop(m)}</span></div></a>`; };
 const reja = l => `<div class="reja">${l.map(tarjeta).join('')}</div>`;
+// Ultimo pedido, con los precios de hoy y sin lo que ya no hay
+const repetir = titulo => { const l = Object.entries(ultimo?.items || {}).map(([k, n]) => ({n, ...buscar(k)})).filter(x => x.o); if (!l.length) return '';
+  return `<section class="panel"><h2>${titulo}</h2><p>${l.map(x => `${x.n} x ${esc(x.p.nombre)} (${esc(x.o.label)})`).join('<br>')}</p><button class="btn" data-repetir>Repetir pedido · ${cop(l.reduce((a, x) => a + x.n * x.o.precio, 0))}</button></section>`; };
 const chips = (nombre, ops, val) => ops.map(([v, t]) => `<button type="button" class="chip" data-${nombre}="${esc(v)}" aria-pressed="${v === val}">${esc(t)}</button>`).join('');
 const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const esIphone = /iPhone|iPad/.test(navigator.userAgent);
@@ -150,9 +153,10 @@ const VISTAS = {
     const de = ids => ids.map(i => P.find(p => p.id === i)).filter(Boolean), nuevos = de(D.nuevos), tipo = {Perro: 'perro', Gato: 'gato'}[mascota.tipo];
     const suyos = tipo && mascota.nombre ? P.filter(p => p.para === tipo).slice(0, 4) : [];
     return `<div class="logo"><img src="logo.webp" alt="Huellitas de Amor Pet Shop" width="201" height="112"></div>
-    <section class="heroe"><h1>${mascota.nombre ? `¿Qué necesita ${esc(mascota.nombre)} hoy?` : 'Todo para tu mascota'}</h1><p>Mira los precios, arma tu pedido y envíalo por WhatsApp.</p>
+    <section class="heroe"><h1>${mascota.nombre ? `¿Qué necesita ${esc(mascota.nombre)} hoy?` : 'Todo para tu mascota'}</h1><p>Mira los precios, arma tu pedido y envíalo por WhatsApp. <b>Domicilio gratis en Bosa.</b></p>
       <div class="dos"><a class="btn nar" href="#productos"><svg><use href="#bolsa"/></svg>Productos</a><a class="btn cla" href="#cita"><svg><use href="#cal"/></svg>Pedir cita</a></div></section>
     ${instalada() || !(instalar || esIphone) ? '' : `<section class="panel"><h2>Déjala en tu celular</h2>${instalar ? '<p>Queda con el logo de Huellitas, como cualquier aplicación.</p><button class="btn" data-instalar>Instalar</button>' : '<p>En iPhone, abre este enlace en Safari, toca el botón Compartir y escoge “Agregar a inicio”.</p>'}</section>`}
+    ${Object.keys(pedido).length ? '' : repetir('Tu último pedido')}
     ${nuevos.length ? `<div class="cab"><h2>Lo nuevo</h2></div>${reja(nuevos)}` : ''}
     ${suyos.length ? `<div class="cab"><h2>Para ${esc(mascota.nombre)}</h2><a href="#productos" data-ir="${tipo}">Ver todo</a></div>${reja(suyos)}` : ''}
     <div class="cab"><h2>Destacados</h2><a href="#productos" data-ir="">Ver todo</a></div>${reja(de(D.destacados))}
@@ -171,13 +175,16 @@ const VISTAS = {
   },
   pedido() {
     const l = Object.entries(pedido).map(([k, n]) => ({k, n, ...buscar(k)}));
-    if (!l.length) return `<div class="arriba"><h1>Mi pedido</h1></div><div class="vacio"><h2>Todavía no has agregado nada</h2><p>Escoge tus productos y aquí armas el pedido.</p><a class="btn" href="#productos">Ver productos</a></div>`;
+    if (!l.length) return `<div class="arriba"><h1>Mi pedido</h1></div><div class="vacio"><h2>Todavía no has agregado nada</h2><p>Escoge tus productos y aquí armas el pedido.</p><a class="btn" href="#productos">Ver productos</a></div>${repetir('Tu último pedido')}`;
     const total = l.reduce((a, x) => a + x.n * x.o.precio, 0);
-    const txt = `Hola Huellitas de Amor 🐾 Quiero hacer este pedido:\n${l.map(x => `• ${x.n} x ${x.p.nombre} (${x.o.label}): ${cop(x.n * x.o.precio)}`).join('\n')}\nTotal: ${cop(total)}${mascota.dueno ? `\nMi nombre: ${mascota.dueno}` : ''}\n¿Me confirman si está disponible, por favor?`;
     return `<div class="arriba"><h1>Mi pedido</h1></div>${l.map(x => `<div class="linea">${foto(x.o.img)}<div><b>${esc(x.p.nombre)}</b><small>${esc(x.o.label)}</small>${cop(x.n * x.o.precio)}</div>
       <div class="cant"><button data-menos="${esc(x.k)}" aria-label="Quitar uno">−</button><b>${x.n}</b><button data-mas="${esc(x.k)}" aria-label="Agregar uno">+</button></div></div>`).join('')}
-    <div class="total"><span>Total</span><span>${cop(total)}</span></div><p class="nota">Se abre WhatsApp con el pedido escrito y tú lo envías. Te confirmamos precio y existencias por ahí.</p>
-    <a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(txt))}">Enviar pedido por WhatsApp</a><button class="btn bor" style="margin-top:10px" data-vaciar>Vaciar pedido</button>`;
+    <div class="total"><span>Total</span><span>${cop(total)}</span></div>
+    <span class="rot">¿Cómo lo quieres?</span><div class="grupo">${chips('entrega', [['recoger', 'Lo recojo en el local'], ['domicilio', 'Domicilio gratis en Bosa']], entrega.modo)}</div>
+    ${entrega.modo === 'domicilio' ? `<label for="dir">Dirección y barrio</label><input id="dir" value="${esc(entrega.dir)}" autocomplete="street-address"><p class="nota">El domicilio es gratis y solo en Bosa.</p>` : ''}
+    <span class="rot">¿Cómo vas a pagar?</span><div class="grupo">${chips('pago', [['Efectivo', 'Efectivo'], ['Bancolombia', 'Bancolombia']], entrega.pago)}</div>
+    <p class="nota">Se abre WhatsApp con el pedido escrito y tú lo envías. Te confirmamos precio y existencias por ahí.</p><p class="error" id="eped" role="alert"></p>
+    <button class="btn wa" data-enviar>Enviar pedido por WhatsApp</button><button class="btn bor" style="margin-top:10px" data-vaciar>Vaciar pedido</button>`;
   },
   cita() {
     const hoy = iso(new Date()), ya = new Date().getHours(); cita.fecha ??= ''; cita.tipo ??= mascota.tipo || ''; cita.nombre ??= mascota.nombre || ''; cita.dueno ??= mascota.dueno || '';
@@ -199,7 +206,7 @@ const VISTAS = {
     <span class="rot">Es</span><div class="grupo">${chips('mtipo', [['Perro', 'Perro'], ['Gato', 'Gato'], ['Otra', 'Otra']], mascota.tipo)}</div>
     <label for="mraza">Raza</label><input id="mraza" value="${esc(mascota.raza)}" autocomplete="off">
     <label for="mdueno">Tu nombre</label><input id="mdueno" value="${esc(mascota.dueno)}" autocomplete="name">
-    <button class="btn" style="margin-top:22px">Guardar</button>${mascota.nombre || mascota.dueno ? '<button type="button" class="btn bor" style="margin-top:10px" data-borrar>Borrar mis datos</button>' : ''}</form>`;
+    <button class="btn" style="margin-top:22px">Guardar</button>${mascota.nombre || mascota.dueno || entrega.dir || ultimo ? '<button type="button" class="btn bor" style="margin-top:10px" data-borrar>Borrar mis datos</button>' : ''}</form>`;
   },
   p(id) {
     const p = P.find(x => x.id === id); if (!p) return `<div class="vacio"><h2>Este producto ya no está</h2><p>Puede que se haya agotado.</p><a class="btn" href="#productos">Ver productos</a></div>`;
@@ -223,6 +230,13 @@ function pintar(subir) {
   document.querySelectorAll('#abajo a').forEach(a => a.getAttribute('href') === '#' + (vista === 'p' ? 'productos' : vista) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (subir) scrollTo(0, 0);
 }
+function enviar() {
+  const e = entrega, dir = (e.dir || '').trim(), falta = !e.modo ? 'Escoge si lo recoges o es a domicilio.' : e.modo === 'domicilio' && !dir ? 'Escribe la dirección y el barrio.' : !e.pago ? 'Escoge cómo vas a pagar.' : '';
+  $('eped').textContent = falta; if (falta) return;
+  const l = Object.entries(pedido).map(([k, n]) => ({n, ...buscar(k)})), total = l.reduce((a, x) => a + x.n * x.o.precio, 0);
+  open(wa(`Hola Huellitas de Amor 🐾 Quiero hacer este pedido:\n${l.map(x => `• ${x.n} x ${x.p.nombre} (${x.o.label}): ${cop(x.n * x.o.precio)}`).join('\n')}\nTotal: ${cop(total)}\n• Entrega: ${e.modo === 'domicilio' ? 'Domicilio gratis en Bosa, ' + dir : 'Lo recojo en el local'}\n• Pago: ${e.pago}${mascota.dueno ? `\n• Mi nombre: ${mascota.dueno}` : ''}\n¿Me confirman si está disponible, por favor?`), '_blank', 'noopener');
+  ultimo = {items: pedido}; guardar('ultimo', ultimo); pedido = {}; pintar(true); avisar('Tu pedido quedó escrito en WhatsApp. Si no lo enviaste, toca “Repetir pedido”.');
+}
 let previa = 0, dentro = false;
 addEventListener('hashchange', e => { const volvio = /#p\//.test(e.oldURL) && /#productos$/.test(e.newURL); if (/#p\//.test(e.newURL)) dentro = true; pintar(!volvio); if (volvio) scrollTo(0, previa); });
 document.addEventListener('click', e => {
@@ -233,14 +247,17 @@ document.addEventListener('click', e => {
   else if ('op' in d) { sel.i = +d.op; pintar(); }
   else if ('agregar' in d) { pedido[d.agregar] = (pedido[d.agregar] || 0) + 1; cuenta(); avisar('<span>Agregado al pedido</span><a href="#pedido">Ver pedido</a>'); }
   else if ('mas' in d) { pedido[d.mas]++; pintar(); } else if ('menos' in d) { if (--pedido[d.menos] < 1) delete pedido[d.menos]; pintar(); }
+  else if ('entrega' in d) { entrega.modo = d.entrega; guardar('entrega', entrega); pintar(); } else if ('pago' in d) { entrega.pago = d.pago; guardar('entrega', entrega); pintar(); }
+  else if ('enviar' in d) enviar();
+  else if ('repetir' in d) { const todo = Object.entries(ultimo.items), hay = todo.filter(([k]) => buscar(k)); pedido = Object.fromEntries(hay); cuenta(); location.hash === '#pedido' ? pintar(true) : location.hash = 'pedido'; if (hay.length < todo.length) avisar('Algo de tu último pedido no está disponible hoy.'); }
   else if ('vaciar' in d) { const antes = pedido; pedido = {}; pintar(true); avisar('<span>Pedido vacío</span><a href="#pedido" id="deshacer">Deshacer</a>'); $('deshacer').onclick = ev => { ev.preventDefault(); pedido = antes; $('aviso').hidden = true; pintar(); }; }
   else if ('volver' in d) { dentro ? history.back() : location.hash = 'productos'; }
   else if ('serv' in d) { cita.serv = d.serv; pintar(); } else if ('tipo' in d) { cita.tipo = d.tipo; pintar(); } else if ('hora' in d) { cita.hora = +d.hora; pintar(); }
   else if ('mtipo' in d) { b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
-  else if ('borrar' in d) { mascota = {}; cita = {}; guardar('mascota', mascota); pintar(true); avisar('Datos borrados de este celular'); }
+  else if ('borrar' in d) { mascota = {}; cita = {}; entrega = {}; ultimo = null; guardar('mascota', mascota); guardar('entrega', entrega); guardar('ultimo', ultimo); pintar(true); avisar('Datos borrados de este celular'); }
   else if ('instalar' in d && instalar) { const i = instalar; instalar = null; i.prompt(); i.userChoice.then(() => pintar()); }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { filtro.q = e.target.value; listar(); } else if (e.target.dataset.c) cita[e.target.dataset.c] = e.target.value; });
+document.addEventListener('input', e => { if (e.target.id === 'q') { filtro.q = e.target.value; listar(); } else if (e.target.id === 'dir') { entrega.dir = e.target.value; guardar('entrega', entrega); } else if (e.target.dataset.c) cita[e.target.dataset.c] = e.target.value; });
 document.addEventListener('change', e => { if (e.target.id === 'cfecha') { cita.fecha = e.target.value; pintar(); } });
 document.addEventListener('submit', e => {
   e.preventDefault();
