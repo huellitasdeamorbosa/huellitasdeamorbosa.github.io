@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huellitas de Amor</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Productos, pedidos y citas de baño de Huellitas de Amor, en Bosa El Remanso.">
+<meta name="theme-color" content="#17532A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Huellitas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--verde:#2F8A43;--osc:#17532A;--menta:#E9F4E4;--naranja:#F28A1E;--crema:#FFF1E0;--wa:#128C4A;--tinta:#16291B;--gris:#55655A;--linea:#DCE6D8;
+--tit:'Baloo 2','Trebuchet MS',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{font:16px/1.5 Nunito,'Segoe UI',Roboto,system-ui,sans-serif;color:var(--tinta);background:#fff;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--tit);line-height:1.1}
+h1{font-size:32px}h2{font-size:24px}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:720px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom,0px))}
+.logo{background:#fff;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px}
+.logo img{height:112px;margin:0 auto}
+.heroe{background:var(--osc);color:#fff;margin:0 -16px;padding:24px 16px 28px}
+.heroe p{margin:6px 0 18px;color:#DCEBD8}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 16px;border-radius:14px;font-weight:800;background:var(--verde);color:#fff;width:100%;text-align:center}
+.btn.nar{background:#FFB347;color:var(--tinta)}.btn.cla{background:#fff;color:var(--osc)}.btn.wa{background:var(--wa)}.btn.bor{background:#fff;color:var(--osc);box-shadow:inset 0 0 0 2px var(--verde)}
+.cab{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px}
+.cab a{font-weight:800;color:var(--verde);padding:8px 0}
+.arriba{padding:calc(20px + env(safe-area-inset-top,0px)) 0 14px}
+.arriba p{color:var(--gris);margin-top:4px}
+.reja{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.prod{display:flex;flex-direction:column;text-align:left;border:1px solid var(--linea);border-radius:16px;overflow:hidden;background:#fff}
+.prod img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.prod div{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1;gap:4px}
+.prod b{line-height:1.25}.prod small{color:var(--gris);font-size:14px}
+.prod span{margin-top:auto;font-weight:800;color:var(--osc);font-size:18px}
+.fila{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px;scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:8px 16px;border-radius:99px;background:var(--menta);font-weight:800;color:var(--osc)}
+.chip[aria-pressed=true]{background:var(--osc);color:#fff}
+.chip:disabled{opacity:.4;text-decoration:line-through}
+.panel{background:var(--crema);border-radius:18px;padding:18px;margin-top:24px}
+.panel p{margin:4px 0 14px}
+.bano{display:grid;grid-template-columns:42% 1fr;background:var(--osc);color:#fff;border-radius:18px;overflow:hidden;margin-top:28px}
+.bano img{width:100%;height:100%;object-fit:cover}
+.bano div{padding:18px}.bano p{margin:6px 0 14px;color:#DCEBD8}
+label,.rot{display:block;font-weight:800;margin:16px 0 6px}
+input,select{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--linea);border-radius:14px;background:#fff}
+.grupo{display:flex;flex-wrap:wrap;gap:8px}
+.horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.error{color:#B3261E;font-weight:800;min-height:24px;margin:12px 0}
+.fijo{position:sticky;bottom:calc(82px + env(safe-area-inset-bottom,0px));margin-top:18px;box-shadow:0 0 0 8px #fff}
+.volver{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-weight:800;color:var(--osc)}
+.ficha img{width:100%;max-height:44vh;object-fit:contain;margin:0 auto}
+.op{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--linea);border-radius:14px;margin-top:8px;text-align:left}
+.op b{white-space:nowrap}
+.op[aria-pressed=true]{border-color:var(--verde);background:var(--menta)}
+.linea{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.linea img{width:64px;height:64px;object-fit:contain}
+.linea small{display:block;color:var(--gris);font-size:14px}
+.cant{display:flex;align-items:center}
+.cant button{width:44px;height:44px;border-radius:12px;background:var(--menta);font-weight:800;font-size:22px}
+.cant b{width:32px;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--tit);font-size:26px;font-weight:800;margin:18px 0 6px}
+.nota{color:var(--gris);font-size:14px;margin:10px 0}
+.vacio{text-align:center;padding:48px 0}.vacio p{color:var(--gris);margin:8px 0 20px}
+.dato{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}.dato svg{color:var(--verde)}
+#abajo{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+#abajo div{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+#abajo a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font-size:13px;font-weight:700;color:var(--gris)}
+#abajo a[aria-current]{color:var(--osc)}
+#abajo a[aria-current] svg{fill:#CFE8C8}
+#cuenta{position:absolute;top:4px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#C24E00;color:#fff;font-size:13px;line-height:20px;text-align:center}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:480px;margin:0 auto;background:var(--tinta);color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;z-index:6;display:flex;justify-content:space-between;gap:12px}
+#aviso a{color:#FFB347;font-weight:800;white-space:nowrap}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+<symbol id="casa" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3zM10 20v-6h4v6"/></symbol>
+<symbol id="bolsa" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.500 8a3.500 3.500 0 0 1 7 0"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></symbol>
+<symbol id="carro" viewBox="0 0 24 24"><path d="M2 4h3l3 11h10l3-8H6"/><circle cx="9" cy="19.500" r="1.500"/><circle cx="17" cy="19.500" r="1.500"/></symbol>
+<symbol id="pata" viewBox="0 0 24 24"><circle cx="5" cy="11" r="1.800"/><circle cx="9" cy="6" r="1.800"/><circle cx="15" cy="6" r="1.800"/><circle cx="19" cy="11" r="1.800"/><path d="M12 11c-3 0-6 4-6 6.500 0 3 3.500 2 6 2s6 1 6-2c0-2.500-3-6.500-6-6.500z"/></symbol>
+<symbol id="atras" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="punto" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></symbol>
+<symbol id="reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+<main id="vista"><div class="logo"><img src="logo.webp" alt="Huellitas de Amor Pet Shop" width="201" height="112"></div><p class="vacio">Cargando…</p></main>
+<nav id="abajo" aria-label="Secciones"><div>
+<a href="#inicio"><svg><use href="#casa"/></svg>Inicio</a>
+<a href="#productos"><svg><use href="#bolsa"/></svg>Productos</a>
+<a href="#cita"><svg><use href="#cal"/></svg>Cita</a>
+<a href="#mascota"><svg><use href="#pata"/></svg>Mascota</a>
+<a href="#pedido"><svg><use href="#carro"/></svg>Pedido<span id="cuenta" hidden></span></a>
+</div></nav>
+<div id="aviso" role="status" hidden></div>
+<script>
+// Las fotos llegan en los mismos paquetes de la pagina web (../fotos1.js ...), que llaman a FOTO({clave: imagen}).
+const FOTOS = {};
+window.FOTO = p => { Object.assign(FOTOS, p); document.querySelectorAll('img[data-k]').forEach(i => { if (FOTOS[i.dataset.k]) { i.src = FOTOS[i.dataset.k]; i.removeAttribute('data-k'); } }); };
+</script>
+<script src="datos.js"></script>
+<script>
+{
+const WA = '573005723849', D = window.DATOS || {productos: [], imgs: {}, fotos: [], destacados: [], nuevos: []}, P = D.productos;
+const CATS = {comida:'Comida', arena:'Arena', snacks:'Snacks', higiene:'Higiene', paseo:'Paseo', otras:'Otras mascotas'};
+const HORAS = [9, 11, 13, 15, 17, 19], SERVICIOS = ['Baño', 'Baño y corte'];
+const $ = id => document.getElementById(id), V = $('vista');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const cop = n => '$' + Math.round(n).toLocaleString('es-CO');
+const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const hora12 = h => `${h > 12 ? h - 12 : h}:00 ${h < 12 ? 'a.m.' : 'p.m.'}`;
+const norma = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const foto = (ruta, alt = '') => { const v = D.imgs[ruta] || '';
+  if (v[0] !== '#') return `<img src="${esc(v)}" alt="${esc(alt)}">`;
+  const k = v.slice(1); return FOTOS[k] ? `<img src="${FOTOS[k]}" alt="${esc(alt)}">` : `<img data-k="${esc(k)}" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="${esc(alt)}">`; };
+
+let pedido = leer('pedido', {}), mascota = leer('mascota', {}), filtro = {cat: '', para: '', q: ''}, cita = {}, instalar = null;
+const buscar = clave => { const [id, op] = clave.split('|'), p = P.find(x => x.id === id), o = p && p.opciones.find(x => x.label === op); return o && {p, o}; };
+// Lo que ya no esta en existencia sale solo del pedido
+if (P.length) for (const k in pedido) if (!buscar(k)) delete pedido[k];
+const cuenta = () => { const n = Object.values(pedido).reduce((a, b) => a + b, 0); $('cuenta').hidden = !n; $('cuenta').textContent = n; guardar('pedido', pedido); };
+let reloj; const avisar = h => { $('aviso').innerHTML = h; $('aviso').hidden = false; clearTimeout(reloj); reloj = setTimeout(() => $('aviso').hidden = true, 3500); };
+
+const tarjeta = p => { const v = p.opciones.map(o => o.precio), m = Math.min(...v);
+  return `<a class="prod" href="#p/${esc(p.id)}">${foto(p.img)}<div><b>${esc(p.nombre)}</b><small>${p.opciones.length > 1 ? p.opciones.length + ' presentaciones' : esc(p.opciones[0].label)}</small><span>${m < Math.max(...v) ? 'Desde ' : ''}${cop(m)}</span></div></a>`; };
+const reja = l => `<div class="reja">${l.map(tarjeta).join('')}</div>`;
+const chips = (nombre, ops, val) => ops.map(([v, t]) => `<button type="button" class="chip" data-${nombre}="${esc(v)}" aria-pressed="${v === val}">${esc(t)}</button>`).join('');
+const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const esIphone = /iPhone|iPad/.test(navigator.userAgent);
+
+const VISTAS = {
+  inicio() {
+    const de = ids => ids.map(i => P.find(p => p.id === i)).filter(Boolean), nuevos = de(D.nuevos), tipo = {Perro: 'perro', Gato: 'gato'}[mascota.tipo];
+    const suyos = tipo && mascota.nombre ? P.filter(p => p.para === tipo).slice(0, 4) : [];
+    return `<div class="logo"><img src="logo.webp" alt="Huellitas de Amor Pet Shop" width="201" height="112"></div>
+    <section class="heroe"><h1>${mascota.nombre ? `¿Qué necesita ${esc(mascota.nombre)} hoy?` : 'Todo para tu mascota'}</h1><p>Mira los precios, arma tu pedido y envíalo por WhatsApp.</p>
+      <div class="dos"><a class="btn nar" href="#productos"><svg><use href="#bolsa"/></svg>Productos</a><a class="btn cla" href="#cita"><svg><use href="#cal"/></svg>Pedir cita</a></div></section>
+    ${instalada() || !(instalar || esIphone) ? '' : `<section class="panel"><h2>Déjala en tu celular</h2>${instalar ? '<p>Queda con el logo de Huellitas, como cualquier aplicación.</p><button class="btn" data-instalar>Instalar</button>' : '<p>En iPhone, abre este enlace en Safari, toca el botón Compartir y escoge “Agregar a inicio”.</p>'}</section>`}
+    ${nuevos.length ? `<div class="cab"><h2>Lo nuevo</h2></div>${reja(nuevos)}` : ''}
+    ${suyos.length ? `<div class="cab"><h2>Para ${esc(mascota.nombre)}</h2><a href="#productos" data-ir="${tipo}">Ver todo</a></div>${reja(suyos)}` : ''}
+    <div class="cab"><h2>Destacados</h2><a href="#productos" data-ir="">Ver todo</a></div>${reja(de(D.destacados))}
+    <section class="bano"><img src="bano.webp" alt="Perrito con pañoleta después del baño"><div><h2>Baño y corte</h2><p>Escoge el día y la hora.</p><a class="btn nar" href="#cita">Pedir cita</a></div></section>
+    <div class="cab"><h2>Visítanos</h2></div>
+    <a class="dato" href="https://maps.google.com/?cid=${esc(D.mapa)}" target="_blank" rel="noopener"><svg><use href="#punto"/></svg><span><b>Diagonal 72 Sur 87L 05</b><br>Bosa El Remanso, Bogotá · Cómo llegar</span></a>
+    <div class="dato"><svg><use href="#reloj"/></svg><span><b>Todos los días</b><br>9:00 a.m. a 9:00 p.m.</span></div>
+    <p class="nota">Versión de prueba. Precios del ${esc(D.fecha)}.</p>`;
+  },
+  productos() {
+    return `<div class="arriba"><h1>Productos</h1></div>
+    <input id="q" type="search" placeholder="Buscar: Donkat, arena, snacks…" aria-label="Buscar productos" value="${esc(filtro.q)}" autocomplete="off">
+    <div class="fila" style="margin-top:8px">${chips('para', [['', 'Todos'], ['perro', 'Perro'], ['gato', 'Gato'], ['otros', 'Otras mascotas']], filtro.para)}</div>
+    <div class="fila">${chips('cat', [['', 'Todo'], ...Object.entries(CATS).filter(([c]) => c !== 'otras' && P.some(p => p.cat === c))], filtro.cat)}</div>
+    <div id="lista"></div>`;
+  },
+  pedido() {
+    const l = Object.entries(pedido).map(([k, n]) => ({k, n, ...buscar(k)}));
+    if (!l.length) return `<div class="arriba"><h1>Mi pedido</h1></div><div class="vacio"><h2>Todavía no has agregado nada</h2><p>Escoge tus productos y aquí armas el pedido.</p><a class="btn" href="#productos">Ver productos</a></div>`;
+    const total = l.reduce((a, x) => a + x.n * x.o.precio, 0);
+    const txt = `Hola Huellitas de Amor 🐾 Quiero hacer este pedido:\n${l.map(x => `• ${x.n} x ${x.p.nombre} (${x.o.label}): ${cop(x.n * x.o.precio)}`).join('\n')}\nTotal: ${cop(total)}${mascota.dueno ? `\nMi nombre: ${mascota.dueno}` : ''}\n¿Me confirman si está disponible, por favor?`;
+    return `<div class="arriba"><h1>Mi pedido</h1></div>${l.map(x => `<div class="linea">${foto(x.o.img)}<div><b>${esc(x.p.nombre)}</b><small>${esc(x.o.label)}</small>${cop(x.n * x.o.precio)}</div>
+      <div class="cant"><button data-menos="${esc(x.k)}" aria-label="Quitar uno">−</button><b>${x.n}</b><button data-mas="${esc(x.k)}" aria-label="Agregar uno">+</button></div></div>`).join('')}
+    <div class="total"><span>Total</span><span>${cop(total)}</span></div><p class="nota">Se abre WhatsApp con el pedido escrito y tú lo envías. Te confirmamos precio y existencias por ahí.</p>
+    <a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(txt))}">Enviar pedido por WhatsApp</a><button class="btn bor" style="margin-top:10px" data-vaciar>Vaciar pedido</button>`;
+  },
+  cita() {
+    const hoy = iso(new Date()), ya = new Date().getHours(); cita.fecha ??= ''; cita.tipo ??= mascota.tipo || ''; cita.nombre ??= mascota.nombre || ''; cita.dueno ??= mascota.dueno || '';
+    if (cita.fecha === hoy && cita.hora <= ya) cita.hora = 0;
+    return `<div class="arriba"><h1>Pedir cita</h1><p>Se envía por WhatsApp. Queda confirmada cuando te respondemos.</p></div>
+    <form id="fcita" novalidate>
+    <span class="rot">¿Qué necesita?</span><div class="grupo">${chips('serv', SERVICIOS.map(s => [s, s]), cita.serv)}</div>
+    <p class="nota">El precio depende del tamaño y el pelo de tu mascota. Te lo decimos por WhatsApp.</p>
+    <span class="rot">Tu mascota es</span><div class="grupo">${chips('tipo', [['Perro', 'Perro'], ['Gato', 'Gato']], cita.tipo)}</div>
+    <label for="cnombre">Nombre de tu mascota</label><input id="cnombre" data-c="nombre" value="${esc(cita.nombre)}" autocomplete="off">
+    <label for="cdueno">Tu nombre</label><input id="cdueno" data-c="dueno" value="${esc(cita.dueno)}" autocomplete="name">
+    <label for="cfecha">Día</label><input id="cfecha" type="date" min="${hoy}" value="${esc(cita.fecha)}">
+    <span class="rot">Hora</span><div class="horas">${HORAS.map(h => `<button type="button" class="chip" data-hora="${h}" aria-pressed="${h === cita.hora}" ${cita.fecha === hoy && h <= ya ? 'disabled' : ''}>${hora12(h)}</button>`).join('')}</div>
+    <p class="error" id="ecita" role="alert"></p><button class="btn wa">Enviar por WhatsApp</button></form>`;
+  },
+  mascota() {
+    return `<div class="arriba"><h1>Mi mascota</h1><p>Es opcional. Se guarda solo en este celular, para no escribirlo cada vez.</p></div>
+    <form id="fmas"><label for="mnombre">Nombre de tu mascota</label><input id="mnombre" value="${esc(mascota.nombre)}" autocomplete="off">
+    <span class="rot">Es</span><div class="grupo">${chips('mtipo', [['Perro', 'Perro'], ['Gato', 'Gato'], ['Otra', 'Otra']], mascota.tipo)}</div>
+    <label for="mraza">Raza</label><input id="mraza" value="${esc(mascota.raza)}" autocomplete="off">
+    <label for="mdueno">Tu nombre</label><input id="mdueno" value="${esc(mascota.dueno)}" autocomplete="name">
+    <button class="btn" style="margin-top:22px">Guardar</button>${mascota.nombre || mascota.dueno ? '<button type="button" class="btn bor" style="margin-top:10px" data-borrar>Borrar mis datos</button>' : ''}</form>`;
+  },
+  p(id) {
+    const p = P.find(x => x.id === id); if (!p) return `<div class="vacio"><h2>Este producto ya no está</h2><p>Puede que se haya agotado.</p><a class="btn" href="#productos">Ver productos</a></div>`;
+    if (sel.id !== id) sel = {id, i: 0}; const o = p.opciones[sel.i];
+    return `<button class="volver" style="margin-top:env(safe-area-inset-top,0px)" data-volver><svg><use href="#atras"/></svg>Volver</button><div class="ficha">${foto(o.img, p.nombre + ' ' + o.label)}</div>
+    <h1 style="margin-top:12px">${esc(p.nombre)}</h1><p>${esc(p.desc)}</p>
+    ${p.opciones.map((x, i) => `<button class="op" data-op="${i}" aria-pressed="${i === sel.i}"><span>${esc(x.label)}</span><b>${cop(x.precio)}</b></button>`).join('')}
+    <button class="btn fijo" data-agregar="${esc(p.id + '|' + o.label)}">Agregar al pedido · ${cop(o.precio)}</button><p class="nota">La foto es de referencia: el empaque puede variar.</p>`;
+  }
+};
+let sel = {};
+function listar() {
+  const q = norma(filtro.q).split(/\s+/).filter(Boolean);
+  const l = P.filter(p => (!filtro.cat || p.cat === filtro.cat) && (!filtro.para || p.para === filtro.para || (p.para === 'ambos' && filtro.para !== 'otros')) &&
+    q.every(w => norma([p.nombre, p.desc, CATS[p.cat], p.para, ...p.opciones.map(o => o.label)].join(' ')).includes(w)));
+  $('lista').innerHTML = l.length ? reja(l) : `<div class="vacio"><h2>No lo encontramos aquí</h2><p>Puede que sí lo tengamos en el local.</p><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa('Hola Huellitas de Amor 🐾 ¿Tienen ' + (filtro.q || 'este producto') + '?'))}">Preguntar por WhatsApp</a></div>`;
+}
+function pintar(subir) {
+  const [v, id] = (location.hash.slice(1) || 'inicio').split('/'), vista = Object.hasOwn(VISTAS, v) ? v : 'inicio';
+  V.innerHTML = VISTAS[vista](id); if (vista === 'productos') listar(); cuenta();
+  document.querySelectorAll('#abajo a').forEach(a => a.getAttribute('href') === '#' + (vista === 'p' ? 'productos' : vista) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (subir) scrollTo(0, 0);
+}
+let previa = 0, dentro = false;
+addEventListener('hashchange', e => { const volvio = /#p\//.test(e.oldURL) && /#productos$/.test(e.newURL); if (/#p\//.test(e.newURL)) dentro = true; pintar(!volvio); if (volvio) scrollTo(0, previa); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
+  if (b.matches('.prod')) previa = scrollY;
+  if ('ir' in d) filtro = {cat: '', para: d.ir, q: ''};
+  else if ('para' in d) { filtro.para = d.para; pintar(); } else if ('cat' in d) { filtro.cat = d.cat; pintar(); }
+  else if ('op' in d) { sel.i = +d.op; pintar(); }
+  else if ('agregar' in d) { pedido[d.agregar] = (pedido[d.agregar] || 0) + 1; cuenta(); avisar('<span>Agregado al pedido</span><a href="#pedido">Ver pedido</a>'); }
+  else if ('mas' in d) { pedido[d.mas]++; pintar(); } else if ('menos' in d) { if (--pedido[d.menos] < 1) delete pedido[d.menos]; pintar(); }
+  else if ('vaciar' in d) { const antes = pedido; pedido = {}; pintar(true); avisar('<span>Pedido vacío</span><a href="#pedido" id="deshacer">Deshacer</a>'); $('deshacer').onclick = ev => { ev.preventDefault(); pedido = antes; $('aviso').hidden = true; pintar(); }; }
+  else if ('volver' in d) { dentro ? history.back() : location.hash = 'productos'; }
+  else if ('serv' in d) { cita.serv = d.serv; pintar(); } else if ('tipo' in d) { cita.tipo = d.tipo; pintar(); } else if ('hora' in d) { cita.hora = +d.hora; pintar(); }
+  else if ('mtipo' in d) { b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  else if ('borrar' in d) { mascota = {}; cita = {}; guardar('mascota', mascota); pintar(true); avisar('Datos borrados de este celular'); }
+  else if ('instalar' in d && instalar) { const i = instalar; instalar = null; i.prompt(); i.userChoice.then(() => pintar()); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { filtro.q = e.target.value; listar(); } else if (e.target.dataset.c) cita[e.target.dataset.c] = e.target.value; });
+document.addEventListener('change', e => { if (e.target.id === 'cfecha') { cita.fecha = e.target.value; pintar(); } });
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'fmas') {
+    const t = e.target.querySelector('[data-mtipo][aria-pressed=true]'), v = id => $(id).value.trim();
+    mascota = {nombre: v('mnombre'), raza: v('mraza'), dueno: v('mdueno'), tipo: t ? t.dataset.mtipo : ''}; cita = {}; guardar('mascota', mascota); location.hash = 'inicio'; avisar('Guardado en este celular'); return;
+  }
+  const c = cita, falta = !c.serv ? 'Escoge baño o baño y corte.' : !c.tipo || c.tipo === 'Otra' ? 'Escoge si es perro o gato.' : !c.nombre.trim() ? 'Escribe el nombre de tu mascota.' : !c.dueno.trim() ? 'Escribe tu nombre.' : !c.fecha ? 'Escoge el día.' : c.fecha < iso(new Date()) ? 'Escoge un día de hoy en adelante.' : !c.hora ? 'Escoge la hora.' : '';
+  $('ecita').textContent = falta; if (falta) return;
+  const [a, m, d] = c.fecha.split('-').map(Number), dia = new Date(a, m - 1, d).toLocaleDateString('es-CO', {weekday: 'long', day: 'numeric', month: 'long'});
+  const raza = mascota.raza && mascota.nombre === c.nombre.trim() ? ', ' + mascota.raza : '';
+  open(wa(`Hola Huellitas de Amor 🐾 Quiero una cita:\n• Servicio: ${c.serv}\n• Mascota: ${c.nombre.trim()} (${c.tipo}${raza})\n• Día: ${dia}\n• Hora: ${hora12(c.hora)}\n• Mi nombre: ${c.dueno.trim()}\n¿Me confirman, por favor?`), '_blank', 'noopener');
+});
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; if (/^#?(inicio)?$/.test(location.hash)) pintar(); });
+addEventListener('appinstalled', () => { instalar = null; pintar(); });
+// Si estuvo guardada mas de 30 minutos, al volver trae los precios de nuevo (el pedido no se pierde)
+let salio = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) salio = Date.now(); else if (salio && Date.now() - salio > 18e5 && navigator.onLine && !/#(cita|mascota)/.test(location.hash)) location.reload(); });
+pintar();
+D.fotos.forEach(f => { const s = document.createElement('script'); s.async = true; s.src = '../' + f; document.body.append(s); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
